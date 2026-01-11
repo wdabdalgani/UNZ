@@ -940,9 +940,157 @@ body {
     gap: 10px;
 }
 
+.footer-section h4 i.fa-heart {
+    color: #e74c3c;
+    animation: heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    10%, 30% { transform: scale(1.1); }
+    20%, 40% { transform: scale(1); }
+}
+
 .footer-section p {
     opacity: 0.8;
     line-height: 1.8;
+}
+
+/* Footer Contact Section */
+.footer-contact {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 25px;
+    border-radius: 15px;
+    margin: 30px 0;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer-contact h4 {
+    font-size: 20px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    color: var(--primary-color);
+}
+
+.footer-contact-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+    align-items: center;
+}
+
+.footer-contact-group {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 15px 20px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: var(--transition);
+}
+
+.footer-contact-group:hover {
+    background: rgba(255, 255, 255, 0.08);
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(46, 204, 113, 0.2);
+}
+
+.footer-phone {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--primary-color);
+    letter-spacing: 1px;
+    min-width: 150px;
+}
+
+.footer-btns {
+    display: flex;
+    gap: 10px;
+}
+
+.footer-btn {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: var(--transition);
+    font-size: 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+.footer-btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.5s, height 0.5s;
+}
+
+.footer-btn:hover::before {
+    width: 100px;
+    height: 100px;
+}
+
+.footer-btn i {
+    position: relative;
+    z-index: 1;
+}
+
+.footer-whatsapp {
+    background: #25D366;
+    color: var(--white);
+}
+
+.footer-whatsapp:hover {
+    background: #20ba5a;
+    transform: scale(1.15) rotate(10deg);
+    box-shadow: 0 5px 20px rgba(37, 211, 102, 0.5);
+}
+
+.footer-whatsapp:hover i {
+    animation: bounceWhatsapp 0.6s;
+}
+
+@keyframes bounceWhatsapp {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+.footer-call {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--white);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+.footer-call:hover {
+    background: var(--info-color);
+    border-color: var(--info-color);
+    transform: scale(1.15) rotate(-10deg);
+    box-shadow: 0 5px 20px rgba(52, 152, 219, 0.5);
+}
+
+.footer-call:hover i {
+    animation: ringPhone 0.6s;
+}
+
+@keyframes ringPhone {
+    0%, 100% { transform: rotate(0deg); }
+    10%, 30%, 50%, 70%, 90% { transform: rotate(-15deg); }
+    20%, 40%, 60%, 80% { transform: rotate(15deg); }
 }
 
 .footer-bottom {
@@ -953,6 +1101,23 @@ body {
 
 .footer-bottom p {
     opacity: 0.8;
+    font-size: 15px;
+}
+
+/* Additional styling for footer */
+.footer-contact h4 i {
+    color: var(--primary-color);
+    animation: pulse 2s infinite;
+}
+
+.footer-section:nth-child(2) {
+    text-align: center;
+}
+
+.footer-section:nth-child(2) p {
+    font-style: italic;
+    font-size: 15px;
+    line-height: 1.6;
 }
 
 /* Responsive Design */
@@ -1024,6 +1189,26 @@ body {
         grid-template-columns: 1fr;
         text-align: center;
     }
+    
+    .footer-contact h4 {
+        font-size: 18px;
+    }
+    
+    .footer-contact-buttons {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .footer-contact-group {
+        flex-direction: column;
+        text-align: center;
+        padding: 20px;
+    }
+    
+    .footer-phone {
+        font-size: 16px;
+        min-width: auto;
+    }
 }
 
 @media (max-width: 480px) {
@@ -1054,6 +1239,30 @@ body {
 
     .statistics-section {
         padding: 25px;
+    }
+    
+    .footer-contact {
+        padding: 20px 15px;
+    }
+    
+    .footer-contact h4 {
+        font-size: 16px;
+        flex-direction: column;
+        gap: 5px;
+    }
+    
+    .footer-contact-group {
+        width: 100%;
+    }
+    
+    .footer-phone {
+        font-size: 15px;
+    }
+    
+    .footer-btn {
+        width: 40px;
+        height: 40px;
+        font-size: 18px;
     }
 }
 
