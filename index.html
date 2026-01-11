@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام الاستعلام عن النتائج - جامعة زالنجي</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo-section">
+                    <div class="logo-placeholder">
+                        <i class="fas fa-university"></i>
+                        <!-- يمكن استبدال هذا بصورة الشعار -->
+                        <!-- <img src="logo.png" alt="شعار الجامعة"> -->
+                    </div>
+                    <div class="university-info">
+                        <h1>جامعة زالنجي</h1>
+                        <p>كلية علوم الحاسوب وتقانة المعلومات</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Search Section -->
+            <section class="search-section">
+                <div class="search-card">
+                    <div class="search-header">
+                        <i class="fas fa-search"></i>
+                        <h2>الاستعلام عن النتائج</h2>
+                    </div>
+                    <p class="search-subtitle">الدفعة الأولى - العام الدراسي 2019-2020</p>
+                    
+                    <div class="search-form">
+                        <div class="input-group">
+                            <input 
+                                type="text" 
+                                id="searchInput" 
+                                placeholder="ادخل رقم التسجيل (مثال: 1 أو 50) أو اسم الطالب"
+                                autocomplete="off">
+                            <button id="searchBtn" class="btn-primary">
+                                <i class="fas fa-search"></i>
+                                بحث
+                            </button>
+                        </div>
+                        <p class="search-hint">
+                            <i class="fas fa-info-circle"></i>
+                            يمكنك البحث برقم التسجيل المختصر (مثال: 1, 2, 50) أو بالاسم الكامل
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Loading Spinner -->
+            <div id="loadingSpinner" class="loading-spinner" style="display: none;">
+                <div class="spinner"></div>
+                <p>جاري البحث...</p>
+            </div>
+
+            <!-- Result Section -->
+            <section id="resultSection" class="result-section" style="display: none;">
+                <!-- Result will be inserted here dynamically -->
+            </section>
+
+            <!-- Error Message -->
+            <div id="errorMessage" class="error-message" style="display: none;">
+                <i class="fas fa-exclamation-triangle"></i>
+                <p>لم يتم العثور على نتيجة بهذا الرقم أو الاسم. يرجى التأكد من البيانات المدخلة.</p>
+            </div>
+
+            <!-- Statistics Section -->
+            <section class="statistics-section">
+                <h3><i class="fas fa-chart-bar"></i> إحصائيات عامة</h3>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <i class="fas fa-users"></i>
+                        <div class="stat-info">
+                            <h4 id="totalStudents">0</h4>
+                            <p>إجمالي الطلاب</p>
+                        </div>
+                    </div>
+                    <div class="stat-card success">
+                        <i class="fas fa-check-circle"></i>
+                        <div class="stat-info">
+                            <h4 id="passedStudents">0</h4>
+                            <p>الطلاب الناجحون</p>
+                        </div>
+                    </div>
+                    <div class="stat-card danger">
+                        <i class="fas fa-times-circle"></i>
+                        <div class="stat-info">
+                            <h4 id="failedStudents">0</h4>
+                            <p>الطلاب الراسبون</p>
+                        </div>
+                    </div>
+                    <div class="stat-card warning">
+                        <i class="fas fa-clipboard-list"></i>
+                        <div class="stat-info">
+                            <h4 id="reviewStudents">0</h4>
+                            <p>قيد المراجعة</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4><i class="fas fa-university"></i> جامعة زالنجي</h4>
+                    <p>كلية علوم الحاسوب وتقانة المعلومات</p>
+                </div>
+                <div class="footer-section">
+                    <h4><i class="fas fa-phone-alt"></i> للاستفسارات</h4>
+                    <p>قسم شؤون النتائج والتسجيل</p>
+                </div>
+                <div class="footer-section">
+                    <h4><i class="fas fa-clock"></i> العام الدراسي</h4>
+                    <p>2019-2020 - الدفعة الأولى</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 جامعة زالنجي - جميع الحقوق محفوظة</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+

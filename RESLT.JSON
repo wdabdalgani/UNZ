@@ -1,0 +1,559 @@
+{
+  "document_info": {
+    "title": "كشف نتائج الطلاب",
+      "batch": "الدفعة الأولى",
+    "generated_date": "2026-01-11",
+    "academic_year": "2019-2020",
+      "registration_prefix": "19-ش",
+    "version": "1.0"
+  },
+      "grading_system": {
+    "total_marks": 4,
+    "pass_mark": 2,
+    "grading_scale": {
+      "excellent": {
+        "min": 3.5,
+        "max": 4.0,
+        "label": "ممتاز"
+      },
+      "very_good": {
+        "min": 3.0,
+        "max": 3.49,
+        "label": "جيد جداً"
+      },
+      "good": {
+        "min": 2.5,
+        "max": 2.99,
+        "label": "جيد"
+      },
+      "pass": {
+        "min": 2.0,
+        "max": 2.49,
+        "label": "مقبول"
+      },
+      "fail": {
+        "min": 0,
+        "max": 1.99,
+        "label": "راسب"
+      }
+      },
+      "notes": {
+        "less_than_2": "راسب ويبقى للإعادة",
+      "review_required": "يجب مراجعة الإدارة"
+    }
+  },
+  "summary": {
+    "total_students": 41,
+    "passed": 17,
+    "failed": 7,
+    "requires_review": 12,
+    "pending": 5,
+    "pass_rate": "41.5%"
+  },
+  "results": {
+    "passed_students": [
+      {
+        "id": 1,
+        "registration_number": "19-ش-2",
+        "full_name": "أبو القاسم أحمد محمد آدم",
+        "gender": "male",
+        "status": "ناجح",
+        "grade": "pass",
+        "notes": null,
+        "special_conditions": []
+      },
+      {
+        "id": 2,
+        "registration_number": "19-ش-3",
+        "full_name": "أبو طالب إسحاق آدم عبد الله",
+        "gender": "male",
+        "status": "ناجح",
+        "grade": "pass",
+        "notes": null,
+        "special_conditions": []
+      },
+      {
+        "id": 3,
+        "registration_number": "19-ش-5",
+        "full_name": "أحمد الهادي أباكورا",
+        "gender": "male",
+        "status": "ناجح",
+        "grade": "pass",
+        "notes": "المعدل أقل من 2 (إعادة من السمستر الأول)",
+        "special_conditions": [
+          "low_gpa",
+          "retake_from_first_semester"
+        ],
+        "warning": true
+      },
+      {
+        "id": 4,
+        "registration_number": "19-ش-15",
+        "full_name": "الواثق بالله محمد مرجي سليمان",
+        "gender": "male",
+        "status": "ناجح",
+        "grade": "pass",
+        "notes": "يسجل مع الدفعة الجديدة",
+        "special_conditions": [
+          "register_with_new_batch"
+        ]
+      },
+      {
+        "id": 5,
+        "registration_number": "19-ش-20",
+        "full_name": "بدر الدين محمد قمر رمضان",
+        "gender": "male",
+        "status": "ناجح",
+        "grade": "pass",
+        "notes": null,
+        "special_conditions": []
+      },
+      {
+        "id": 6,
+        "registration_number": "19-ش-25",
+        "full_name": "حافظ عبد الرحمن إبراهيم",
+        "gender": "male",
+        "status": "ناجح",
+        "grade": "pass",
+        "notes": null,
+        "special_conditions": []
+      },
+      {
+        "id": 7,
+        "registration_number": "19-ش-33",
+        "full_name": "زهراء أحمد حسن",
+        "gender": "female",
+        "status": "ناجحة",
+        "grade": "pass",
+        "notes": null,
+        "special_conditions": []
+      },
+      {
+        "id": 8,
+        "registration_number": "19-ش-38",
+        "full_name": "عبد الحليم محمد أبكر ضحية",
+        "gender": "male",
+        "status": "ناجح",
+        "grade": "pass",
+        "notes": null,
+        "special_conditions": []
+      },
+      {
+        "id": 9,
+        "registration_number": "19-ش-40",
+        "full_name": "عبد القادر آدم محمد موسى",
+        "gender": "male",
+        "status": "ناجح",
+        "grade": "pass",
+        "notes": "مع إزالة مادة مهارات الحاسوب الأساسية",
+        "special_conditions": [
+          "course_removal",
+          "basic_computer_skills_removed"
+        ]
+      },
+      {
+        "id": 10,
+        "registration_number": "19-ش-41",
+        "full_name": "عبد الله يحيى آدم أبكر",
+        "gender": "male",
+        "status": "ناجح",
+        "grade": "pass",
+        "notes": null,
+        "special_conditions": []
+      },
+      {
+        "id": 11,
+        "registration_number": "19-ش-49",
+        "full_name": "عصام يحيى علي عثمان",
+        "gender": "male",
+        "status": "ناجح",
+        "grade": "pass",
+        "notes": null,
+        "special_conditions": []
+      },
+      {
+        "id": 12,
+        "registration_number": "19-ش-52",
+        "full_name": "عيسى إبراهيم إدريس",
+        "gender": "male",
+        "status": "ناجح",
+        "grade": "pass",
+        "notes": null,
+        "special_conditions": []
+      },
+      {
+        "id": 13,
+        "registration_number": "19-ش-55",
+        "full_name": "كوثر إبراهيم زكريا عبد الله",
+        "gender": "female",
+        "status": "ناجحة",
+        "grade": "pass",
+        "notes": null,
+        "special_conditions": []
+      },
+      {
+        "id": 14,
+        "registration_number": "19-ش-58",
+        "full_name": "محمد يوسف أحمد ضحية",
+        "gender": "male",
+        "status": "ناجح",
+        "grade": "pass",
+        "notes": null,
+        "special_conditions": []
+      },
+      {
+        "id": 15,
+        "registration_number": "19-ش-63",
+        "full_name": "مريم عيسى محمد عمر",
+        "gender": "female",
+        "status": "ناجحة",
+        "grade": "pass",
+        "notes": null,
+        "special_conditions": []
+      },
+      {
+        "id": 16,
+        "registration_number": "19-ش-71",
+        "full_name": "نبيل زكريا حسن آدم",
+        "gender": "male",
+        "status": "ناجح",
+        "grade": "pass",
+        "notes": null,
+        "special_conditions": []
+      },
+      {
+        "id": 17,
+        "registration_number": "19-ش-73",
+        "full_name": "نصر الدين عبد الله هارون يونس",
+        "gender": "male",
+        "status": "ناجح",
+        "grade": "pass",
+        "notes": null,
+        "special_conditions": []
+      }
+    ],
+    "failed_students": [
+      {
+        "id": 1,
+        "registration_number": "19-ش-1",
+        "full_name": "أبو القاسم إسماعيل زكريا عبد الله",
+        "gender": "male",
+        "status": "راسب",
+        "grade": "fail",
+        "failure_reason": "إعادة",
+        "gpa_below_2": true,
+        "required_action": "إعادة السنة الدراسية",
+        "notes": null
+      },
+      {
+        "id": 2,
+        "registration_number": "19-ش-7",
+        "full_name": "آدم محمد سليمان أبكر",
+        "gender": "male",
+        "status": "راسب",
+        "grade": "fail",
+        "failure_reason": "يبقى للإعادة المعدل أقل من 2",
+        "gpa_below_2": true,
+        "required_action": "إعادة السنة الدراسية",
+        "notes": "المعدل أقل من 2.0"
+      },
+      {
+        "id": 3,
+        "registration_number": "19-ش-8",
+        "full_name": "أسماء آدم عبد الرحمن",
+        "gender": "female",
+        "status": "راسبة",
+        "grade": "fail",
+        "failure_reason": "إعادة يبقى للإعادة المعدل",
+        "gpa_below_2": true,
+        "required_action": "إعادة السنة الدراسية",
+        "notes": null
+      },
+      {
+        "id": 4,
+        "registration_number": "19-ش-13",
+        "full_name": "الطيب عثمان حامد",
+        "gender": "male",
+        "status": "راسب",
+        "grade": "fail",
+        "failure_reason": "اللغة الإنجليزية (2)",
+        "gpa_below_2": false,
+        "failed_courses": [
+          "اللغة الإنجليزية (2)"
+        ],
+        "required_action": "إعادة المادة الراسب فيها",
+        "notes": "رسوب في مادة واحدة"
+      },
+      {
+        "id": 5,
+        "registration_number": "19-ش-18",
+        "full_name": "إيمان يحيى حسن عثمان",
+        "gender": "female",
+        "status": "راسبة",
+        "grade": "fail",
+        "failure_reason": "إعادة",
+        "gpa_below_2": true,
+        "required_action": "إعادة السنة الدراسية",
+        "notes": null
+      },
+      {
+        "id": 6,
+        "registration_number": "19-ش-32",
+        "full_name": "رماح عز الدين أحمد عبد الله",
+        "gender": "male",
+        "status": "راسب",
+        "grade": "fail",
+        "failure_reason": "إعادة",
+        "gpa_below_2": true,
+        "required_action": "إعادة السنة الدراسية",
+        "notes": null
+      },
+      {
+        "id": 7,
+        "registration_number": null,
+        "full_name": "محمد عيسى سليمان سيسي",
+        "gender": "male",
+        "status": "راسب",
+        "grade": "fail",
+        "failure_reason": "إعادة",
+        "gpa_below_2": true,
+        "required_action": "إعادة السنة الدراسية",
+        "notes": "رقم التسجيل غير متوفر",
+        "missing_registration": true
+      }
+    ],
+    "requires_administration_review": [
+      {
+        "id": 1,
+        "registration_number": "19-ش-9",
+        "full_name": "أم الخير أبكر نوح",
+        "gender": "female",
+        "status": "قيد المراجعة",
+        "required_action": "مقابلة العميد",
+        "priority": "urgent",
+        "notes": "مراجعة عاجلة",
+        "urgency_level": "high"
+      },
+      {
+        "id": 2,
+        "registration_number": "19-ش-19",
+        "full_name": "بحر الدين موسى آدم",
+        "gender": "male",
+        "status": "قيد المراجعة",
+        "required_action": "مقابلة شؤون النتائج",
+        "priority": "normal",
+        "notes": "مشكلة في النتيجة",
+        "urgency_level": "medium",
+        "issue_type": "result_problem"
+      },
+      {
+        "id": 3,
+        "registration_number": "19-ش-21",
+        "full_name": "بركة حبيب آدم أرباب",
+        "gender": "male",
+        "status": "قيد المراجعة",
+        "required_action": "مقابلة العميد",
+        "priority": "urgent",
+        "notes": "مراجعة عاجلة",
+        "urgency_level": "high"
+      },
+      {
+        "id": 4,
+        "registration_number": "19-ش-23",
+        "full_name": "جمال الدين",
+        "gender": "male",
+        "status": "قيد المراجعة",
+        "required_action": "تواصل مع الإدارة",
+        "priority": "normal",
+        "notes": null,
+        "urgency_level": "low"
+      },
+      {
+        "id": 5,
+        "registration_number": "19-ش-31",
+        "full_name": "رضوان محمد عبد الرحمن عثمان",
+        "gender": "male",
+        "status": "قيد المراجعة",
+        "required_action": "مقابلة الإدارة",
+        "priority": "normal",
+        "notes": null,
+        "urgency_level": "medium"
+      },
+      {
+        "id": 6,
+        "registration_number": "19-ش-37",
+        "full_name": "عازة مزمل عمر",
+        "gender": "female",
+        "status": "قيد المراجعة",
+        "required_action": "مقابلة العميد",
+        "priority": "urgent",
+        "notes": "مراجعة عاجلة",
+        "urgency_level": "high"
+      },
+      {
+        "id": 7,
+        "registration_number": "19-ش-43",
+        "full_name": "عبد المجيد محمد آدم إسحاق",
+        "gender": "male",
+        "status": "قيد المراجعة",
+        "required_action": "مقابلة الإدارة",
+        "priority": "normal",
+        "notes": "لم يكمل الامتحان",
+        "urgency_level": "medium",
+        "issue_type": "incomplete_exam"
+      },
+      {
+        "id": 8,
+        "registration_number": "19-ش-45",
+        "full_name": "عبد الناصر عيسى يوسف",
+        "gender": "male",
+        "status": "قيد المراجعة",
+        "required_action": "مقابلة الإدارة",
+        "priority": "normal",
+        "notes": null,
+        "urgency_level": "medium"
+      },
+      {
+        "id": 9,
+        "registration_number": "19-ش-46",
+        "full_name": "عثمان سليمان",
+        "gender": "male",
+        "status": "قيد المراجعة",
+        "required_action": "مقابلة الإدارة",
+        "priority": "normal",
+        "notes": null,
+        "urgency_level": "medium"
+      },
+      {
+        "id": 10,
+        "registration_number": "19-ش-56",
+        "full_name": "مبارك عيسى علي فضل",
+        "gender": "male",
+        "status": "قيد المراجعة",
+        "required_action": "مقابلة الإدارة",
+        "priority": "normal",
+        "notes": null,
+        "urgency_level": "medium"
+      },
+      {
+        "id": 11,
+        "registration_number": "19-ش-64",
+        "full_name": "مسعود شوقار إدريس",
+        "gender": "male",
+        "status": "قيد المراجعة",
+        "required_action": "تواصل مع الإدارة",
+        "priority": "normal",
+        "notes": null,
+        "urgency_level": "low"
+      },
+      {
+        "id": 12,
+        "registration_number": "19-ش-72",
+        "full_name": "نصر الدين عمر أحمد آدم",
+        "gender": "male",
+        "status": "قيد المراجعة",
+        "required_action": "مقابلة الإدارة",
+        "priority": "normal",
+        "notes": null,
+        "urgency_level": "medium"
+      }
+    ]
+  },
+  "statistics": {
+    "by_gender": {
+      "male": {
+        "total": 34,
+        "passed": 14,
+        "failed": 6,
+        "under_review": 10,
+        "pass_rate": "41.2%"
+      },
+      "female": {
+        "total": 7,
+        "passed": 3,
+        "failed": 1,
+        "under_review": 2,
+        "pass_rate": "42.9%"
+      }
+    },
+    "by_status": {
+      "passed": 17,
+      "failed": 7,
+      "under_review": 12,
+      "missing_data": 1
+    },
+    "special_cases": {
+      "low_gpa_passed": 1,
+      "course_removal": 1,
+      "register_with_new_batch": 1,
+      "missing_registration_number": 1,
+      "urgent_review_required": 3,
+      "incomplete_exam": 1,
+      "result_problem": 1
+    }
+  },
+  "actions_required": {
+    "urgent": [
+      {
+        "student": "أم الخير أبكر نوح",
+        "registration_number": "19-ش-9",
+        "action": "مقابلة العميد - مراجعة عاجلة"
+      },
+      {
+        "student": "بركة حبيب آدم أرباب",
+        "registration_number": "19-ش-21",
+        "action": "مقابلة العميد - مراجعة عاجلة"
+      },
+      {
+        "student": "عازة مزمل عمر",
+        "registration_number": "19-ش-37",
+        "action": "مقابلة العميد - مراجعة عاجلة"
+      }
+    ],
+    "medium_priority": [
+      {
+        "action": "مقابلة الإدارة",
+        "count": 6,
+        "students": [
+          "19-ش-31",
+          "19-ش-43",
+          "19-ش-45",
+          "19-ش-46",
+          "19-ش-56",
+          "19-ش-72"
+        ]
+      },
+      {
+        "action": "مقابلة شؤون النتائج",
+        "count": 1,
+        "students": [
+          "19-ش-19"
+        ]
+      }
+    ],
+    "low_priority": [
+      {
+        "action": "تواصل مع الإدارة",
+        "count": 2,
+        "students": [
+          "19-ش-23",
+          "19-ش-64"
+        ]
+      }
+    ],
+    "retake_required": {
+      "full_year": 6,
+      "specific_courses": 1
+    }
+  },
+  "metadata": {
+    "created_by": "نظام إدارة النتائج",
+    "last_updated": "2026-01-11",
+    "document_version": "1.0.0",
+    "status": "final",
+    "confidentiality": "internal",
+    "approved_by": null,
+    "approval_date": null,
+    "remarks": "هذا الملف يحتوي على نتائج الطلاب للدفعة الأولى ويتطلب المراجعة والموافقة من قبل الإدارة"
+  }
+}

@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إعداد النظام - تحميل البيانات</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .setup-container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 600px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            text-align: center;
+        }
+        
+        h1 {
+            color: #2ecc71;
+            margin-bottom: 20px;
+            font-size: 28px;
+        }
+        
+        p {
+            color: #666;
+            margin-bottom: 30px;
+            line-height: 1.8;
+        }
+        
+        .file-input-wrapper {
+            margin-bottom: 30px;
+        }
+        
+        input[type="file"] {
+            display: none;
+        }
+        
+        .file-label {
+            display: inline-block;
+            padding: 15px 40px;
+            background: #2ecc71;
+            color: white;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        
+        .file-label:hover {
+            background: #27ae60;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(46, 204, 113, 0.3);
+        }
+        
+        .btn {
+            padding: 15px 40px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 10px;
+            font-weight: 600;
+        }
+        
+        .btn-primary {
+            background: #3498db;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+        }
+        
+        .btn-success {
+            background: #2ecc71;
+            color: white;
+        }
+        
+        .btn-success:hover {
+            background: #27ae60;
+            transform: translateY(-2px);
+        }
+        
+        .status {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 10px;
+            display: none;
+        }
+        
+        .status.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .status.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .file-name {
+            margin-top: 10px;
+            color: #2ecc71;
+            font-weight: 600;
+        }
+        
+        .icon {
+            font-size: 60px;
+            margin-bottom: 20px;
+            color: #2ecc71;
+        }
+        
+        .stats {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            display: none;
+        }
+        
+        .stats h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+        
+        .stats p {
+            margin-bottom: 10px;
+            color: #34495e;
+        }
+    </style>
+</head>
+<body>
+    <div class="setup-container">
+        <div class="icon">🔧</div>
+        <h1>إعداد نظام الاستعلام عن النتائج</h1>
+        <p>مرحباً بك! يجب تحميل بيانات النتائج أولاً لبدء استخدام النظام</p>
+        
+        <div class="file-input-wrapper">
+            <input type="file" id="jsonFile" accept=".json">
+            <label for="jsonFile" class="file-label">
+                📁 اختر ملف RESLT.JSON
+            </label>
+            <div id="fileName" class="file-name"></div>
+        </div>
+        
+        <button id="loadBtn" class="btn btn-primary" style="display: none;">
+            📤 تحميل البيانات
+        </button>
+        
+        <button id="loadDirectBtn" class="btn btn-success">
+            ⚡ تحميل البيانات مباشرة
+        </button>
+        
+        <div id="status" class="status"></div>
+        
+        <div id="stats" class="stats"></div>
+        
+        <button id="goToSystem" class="btn btn-success" style="display: none;">
+            🚀 الذهاب إلى نظام الاستعلام
+        </button>
+        
+        <button id="clearData" class="btn" style="display: none; background: #e74c3c; color: white; margin-top: 20px;">
+            🗑️ مسح البيانات وإعادة التحميل
+        </button>
+    </div>
+
+    <script>
+        const fileInput = document.getElementById('jsonFile');
+        const fileName = document.getElementById('fileName');
+        const loadBtn = document.getElementById('loadBtn');
+        const loadDirectBtn = document.getElementById('loadDirectBtn');
+        const status = document.getElementById('status');
+        const stats = document.getElementById('stats');
+        const goToSystem = document.getElementById('goToSystem');
+        
+        let jsonData = null;
+        
+        // File selection
+        fileInput.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                fileName.textContent = `✓ تم اختيار: ${file.name}`;
+                loadBtn.style.display = 'inline-block';
+                
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    try {
+                        jsonData = JSON.parse(event.target.result);
+                        showStatus('تم قراءة الملف بنجاح! اضغط على "تحميل البيانات"', 'success');
+                    } catch (error) {
+                        showStatus('خطأ في قراءة الملف. تأكد من أنه ملف JSON صحيح', 'error');
+                    }
+                };
+                reader.readAsText(file);
+            }
+        });
+        
+        // Load from file
+        loadBtn.addEventListener('click', function() {
+            if (jsonData) {
+                saveToLocalStorage(jsonData);
+            }
+        });
+        
+        // Load directly (embed JSON data)
+        loadDirectBtn.addEventListener('click', async function() {
+            try {
+                // Try to fetch from JSON file if available
+                const response = await fetch('RESLT.JSON');
+                if (response.ok) {
+                    jsonData = await response.json();
+                    saveToLocalStorage(jsonData);
+                } else {
+                    showStatus('لم يتم العثور على ملف RESLT.JSON. يرجى اختيار الملف يدوياً', 'error');
+                }
+            } catch (error) {
+                showStatus('تعذر تحميل الملف. يرجى اختيار الملف يدوياً من الأعلى', 'error');
+            }
+        });
+        
+        // Save to localStorage
+        function saveToLocalStorage(data) {
+            try {
+                localStorage.setItem('studentsData', JSON.stringify(data));
+                localStorage.setItem('dataLoaded', 'true');
+                localStorage.setItem('lastUpdate', new Date().toISOString());
+                
+                showStatus('✓ تم تحميل البيانات بنجاح!', 'success');
+                displayStats(data);
+                goToSystem.style.display = 'inline-block';
+                
+            } catch (error) {
+                showStatus('خطأ في حفظ البيانات: ' + error.message, 'error');
+            }
+        }
+        
+        // Display statistics
+        function displayStats(data) {
+            if (!data.summary) return;
+            
+            stats.innerHTML = `
+                <h3>📊 إحصائيات البيانات المحملة</h3>
+                <p><strong>إجمالي الطلاب:</strong> ${data.summary.total_students || 0}</p>
+                <p><strong>الناجحون:</strong> ${data.summary.passed || 0}</p>
+                <p><strong>الراسبون:</strong> ${data.summary.failed || 0}</p>
+                <p><strong>قيد المراجعة:</strong> ${data.summary.requires_review || 0}</p>
+                <p><strong>نسبة النجاح:</strong> ${data.summary.pass_rate || '0%'}</p>
+            `;
+            stats.style.display = 'block';
+        }
+        
+        // Show status message
+        function showStatus(message, type) {
+            status.textContent = message;
+            status.className = 'status ' + type;
+            status.style.display = 'block';
+        }
+        
+        // Go to main system
+        goToSystem.addEventListener('click', function() {
+            window.location.href = 'index.html';
+        });
+        
+        // Clear data
+        const clearDataBtn = document.getElementById('clearData');
+        clearDataBtn.addEventListener('click', function() {
+            if (confirm('هل أنت متأكد من مسح جميع البيانات؟')) {
+                localStorage.clear();
+                location.reload();
+            }
+        });
+        
+        // Check if data already loaded
+        window.addEventListener('load', function() {
+            if (localStorage.getItem('dataLoaded') === 'true') {
+                const lastUpdate = localStorage.getItem('lastUpdate');
+                const data = JSON.parse(localStorage.getItem('studentsData'));
+                
+                const updateDate = new Date(lastUpdate);
+                const formattedDate = updateDate.toLocaleDateString('ar-EG', {
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+                
+                showStatus('✓ البيانات محملة ومتاحة. آخر تحديث: ' + formattedDate, 'success');
+                displayStats(data);
+                goToSystem.style.display = 'inline-block';
+                clearDataBtn.style.display = 'inline-block';
+            }
+        });
+    </script>
+</body>
+</html>
+

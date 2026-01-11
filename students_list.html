@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>قائمة الطلاب - للاختبار</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            color: #2ecc71;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+        }
+        
+        .back-link {
+            display: inline-block;
+            background: #2ecc71;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            margin-bottom: 20px;
+        }
+        
+        .back-link:hover {
+            background: #27ae60;
+        }
+        
+        .section {
+            margin-bottom: 40px;
+        }
+        
+        .section h2 {
+            background: #2ecc71;
+            color: white;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+        }
+        
+        .section.failed h2 {
+            background: #e74c3c;
+        }
+        
+        .section.review h2 {
+            background: #f39c12;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        
+        th, td {
+            padding: 12px;
+            text-align: right;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        th {
+            background: #f8f9fa;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        
+        tr:hover {
+            background: #f8f9fa;
+        }
+        
+        .number {
+            color: #2ecc71;
+            font-weight: bold;
+        }
+        
+        .search-tip {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 5px;
+            border-right: 4px solid #2196f3;
+            margin-bottom: 20px;
+        }
+        
+        .search-tip strong {
+            color: #1976d2;
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .stat-box h3 {
+            font-size: 32px;
+            margin-bottom: 5px;
+        }
+        
+        .stat-box p {
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎓 قائمة جميع الطلاب</h1>
+        <p class="subtitle">صفحة مساعدة للاختبار والبحث السريع</p>
+        
+        <a href="index.html" class="back-link">← العودة إلى نظام الاستعلام</a>
+        
+        <div class="search-tip">
+            <strong>💡 نصيحة:</strong> للبحث عن أي طالب في نظام الاستعلام، يمكنك استخدام:
+            <ul style="margin-top: 10px; padding-right: 20px;">
+                <li>الرقم المختصر من الجدول أدناه (مثال: 2، 3، 5)</li>
+                <li>رقم التسجيل الكامل (مثال: 19-ش-2)</li>
+                <li>الاسم الكامل أو جزء منه</li>
+            </ul>
+        </div>
+        
+        <div class="stats">
+            <div class="stat-box">
+                <h3>41</h3>
+                <p>إجمالي الطلاب</p>
+            </div>
+            <div class="stat-box" style="background: linear-gradient(135deg, #2ecc71, #27ae60);">
+                <h3>17</h3>
+                <p>ناجح</p>
+            </div>
+            <div class="stat-box" style="background: linear-gradient(135deg, #e74c3c, #c0392b);">
+                <h3>7</h3>
+                <p>راسب</p>
+            </div>
+            <div class="stat-box" style="background: linear-gradient(135deg, #f39c12, #e67e22);">
+                <h3>12</h3>
+                <p>قيد المراجعة</p>
+            </div>
+        </div>
+        
+        <!-- Passed Students -->
+        <div class="section passed">
+            <h2>✅ الطلاب الناجحون (17 طالب)</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>رقم البحث</th>
+                        <th>رقم التسجيل</th>
+                        <th>الاسم الكامل</th>
+                        <th>ملاحظات</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="number">2</span></td>
+                        <td>19-ش-2</td>
+                        <td>أبو القاسم أحمد محمد آدم</td>
+                        <td>-</td>
+                    </tr>
+                    <tr>
+                        <td><span class="number">3</span></td>
+                        <td>19-ش-3</td>
+                        <td>أبو طالب إسحاق آدم عبد الله</td>
+                        <td>-</td>
+                    </tr>
+                    <tr>
+                        <td><span class="number">5</span></td>
+                        <td>19-ش-5</td>
+                        <td>أحمد الهادي أباكورا</td>
+                        <td>⚠️ إعادة من السمستر الأول</td>
+                    </tr>
+                    <tr>
+                        <td><span class="number">15</span></td>
+                        <td>19-ش-15</td>
+                        <td>الواثق بالله محمد مرجي سليمان</td>
+                        <td>يسجل مع الدفعة الجديدة</td>
+                    </tr>
+                    <tr>
+                        <td><span class="number">20</span></td>
+                        <td>19-ش-20</td>
+                        <td>بدر الدين محمد قمر رمضان</td>
+                        <td>-</td>
+                    </tr>
+                    <tr>
+                        <td><span class="number">25</span></td>
+                        <td>19-ش-25</td>
+                        <td>حافظ عبد الرحمن إبراهيم</td>
+                        <td>-</td>
+                    </tr>
+                    <tr>
+                        <td><span class="number">33</span></td>
+                        <td>19-ش-33</td>
+                        <td>زهراء أحمد حسن</td>
+                        <td>-</td>
+                    </tr>
+                    <tr>
+                        <td><span class="number">38</span></td>
+                        <td>19-ش-38</td>
+                        <td>عبد الحليم محمد أبكر ضحية</td>
+                        <td>-</td>
+                    </tr>
+                    <tr>
+                        <td><span class="number">40</span></td>
+                        <td>19-ش-40</td>
+                        <td>عبد القادر آدم محمد موسى</td>
+                        <td>مع إزالة مادة الحاسوب</td>
+                    </tr>
+                    <tr>
+                        <td><span class="number">41</span></td>
+                        <td>19-ش-41</td>
+                        <td>عبد الله يحيى آدم أبكر</td>
+                        <td>-</td>
+                    </tr>
+                    <tr>
+                        <td><span class="number">49</span></td>
+                        <td>19-ش-49</td>
+                        <td>عصام يحيى علي عثمان</td>
+                        <td>-</td>
+                    </tr>
+                    <tr>
+                        <td><span class="number">52</span></td>
+                        <td>19-ش-52</td>
+                        <td>عيسى إبراهيم إدريس</td>
+                        <td>-</td>
+                    </tr>
+                    <tr>
+                        <td><span class="number">55</span></td>
+                        <td>19-ش-55</td>
+                        <td>كوثر إبراهيم زكريا عبد الله</td>
+                        <td>-</td>
+                    </tr>
+                    <tr>
+                        <td><span class="number">58</span></td>
+                        <td>19-ش-58</td>
+                        <td>محمد يوسف أحمد ضحية</td>
+                        <td>-</td>
+                    </tr>
+                    <tr>
+                        <td><span class="number">63</span></td>
+                        <td>19-ش-63</td>
+                        <td>مريم عيسى محمد عمر</td>
+                        <td>-</td>
+                    </tr>
+                    <tr>
+                        <td><span class="number">71</span></td>
+                        <td>19-ش-71</td>
+                        <td>نبيل زكريا حسن آدم</td>
+                        <td>-</td>
+                    </tr>
+                    <tr>
+                        <td><span class="number">73</span></td>
+                        <td>19-ش-73</td>
+                        <td>نصر الدين عبد الله هارون يونس</td>
+                        <td>-</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <!-- Failed Students -->
+        <div class="section failed">
+            <h2>❌ الطلاب الراسبون (7 طلاب)</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>رقم البحث</th>
+                        <th>رقم التسجيل</th>
+                        <th>الاسم الكامل</th>
+                        <th>سبب الرسوب</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="number">1</span></td>
+                        <td>19-ش-1</td>
+                        <td>أبو القاسم إسماعيل زكريا عبد الله</td>
+                        <td>إعادة</td>
+                    </tr>
+                    <tr>
+                        <td><span class="number">7</span></td>
+                        <td>19-ش-7</td>
+                        <td>آدم محمد سليمان أبكر</td>
+                        <td>المعدل أقل من 2</td>
+                    </tr>
+                    <tr>
+                        <td><span class="number">8</span></td>
+                        <td>19-ش-8</td>
+                        <td>أسماء آدم عبد الرحمن</td>
+                        <td>المعدل أقل من 2</td>
+                    </tr>
+                    <tr>
+                        <td><span class="number">13</span></td>
+                        <td>19-ش-13</td>
+                        <td>الطيب عثمان حامد</td>
+                        <td>اللغة الإنجليزية (2)</td>
+                    </tr>
+                    <tr>
+                        <td><span class="number">18</span></td>
+                        <td>19-ش-18</td>
+                        <td>إيمان يحيى حسن عثمان</td>
+                        <td>إعادة</td>
+                    </tr>
+                    <tr>
+                        <td><span class="number">32</span></td>
+                        <td>19-ش-32</td>
+                        <td>رماح عز الدين أحمد عبد الله</td>
+                        <td>إعادة</td>
+                    </tr>
+                    <tr>
+                        <td><span class="number">-</span></td>
+                        <td>غير متوفر</td>
+                        <td>محمد عيسى سليمان سيسي</td>
+                        <td>إعادة</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <!-- Students Under Review -->
+        <div class="section review">
+            <h2>⚠️ الطلاب قيد المراجعة (12 طالب)</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>رقم البحث</th>
+                        <th>رقم التسجيل</th>
+                        <th>الاسم الكامل</th>
+                        <th>الإجراء المطلوب</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="number">9</span></td>
+                        <td>19-ش-9</td>
+                        <td>أم الخير أبكر نوح</td>
+                        <td>مقابلة العميد - عاجل</td>
+                    </tr>
+                    <tr>
+                        <td><span class="number">19</span></td>
+                        <td>19-ش-19</td>
+                        <td>بحر الدين موسى آدم</td>
+                        <td>مقابلة شؤون النتائج</td>
+                    </tr>
+                    <tr>
+                        <td><span class="number">21</span></td>
+                        <td>19-ش-21</td>
+                        <td>بركة حبيب آدم أرباب</td>
+                        <td>مقابلة العميد - عاجل</td>
+                    </tr>
+                    <tr>
+                        <td><span class="number">23</span></td>
+                        <td>19-ش-23</td>
+                        <td>جمال الدين</td>
+                        <td>تواصل مع الإدارة</td>
+                    </tr>
+                    <tr>
+                        <td><span class="number">31</span></td>
+                        <td>19-ش-31</td>
+                        <td>رضوان محمد عبد الرحمن عثمان</td>
+                        <td>مقابلة الإدارة</td>
+                    </tr>
+                    <tr>
+                        <td><span class="number">37</span></td>
+                        <td>19-ش-37</td>
+                        <td>عازة مزمل عمر</td>
+                        <td>مقابلة العميد - عاجل</td>
+                    </tr>
+                    <tr>
+                        <td><span class="number">43</span></td>
+                        <td>19-ش-43</td>
+                        <td>عبد المجيد محمد آدم إسحاق</td>
+                        <td>مقابلة الإدارة</td>
+                    </tr>
+                    <tr>
+                        <td><span class="number">45</span></td>
+                        <td>19-ش-45</td>
+                        <td>عبد الناصر عيسى يوسف</td>
+                        <td>مقابلة الإدارة</td>
+                    </tr>
+                    <tr>
+                        <td><span class="number">46</span></td>
+                        <td>19-ش-46</td>
+                        <td>عثمان سليمان</td>
+                        <td>مقابلة الإدارة</td>
+                    </tr>
+                    <tr>
+                        <td><span class="number">56</span></td>
+                        <td>19-ش-56</td>
+                        <td>مبارك عيسى علي فضل</td>
+                        <td>مقابلة الإدارة</td>
+                    </tr>
+                    <tr>
+                        <td><span class="number">64</span></td>
+                        <td>19-ش-64</td>
+                        <td>مسعود شوقار إدريس</td>
+                        <td>تواصل مع الإدارة</td>
+                    </tr>
+                    <tr>
+                        <td><span class="number">72</span></td>
+                        <td>19-ش-72</td>
+                        <td>نصر الدين عمر أحمد آدم</td>
+                        <td>مقابلة الإدارة</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <div style="text-align: center; margin-top: 40px; padding: 20px; background: #f8f9fa; border-radius: 10px;">
+            <p style="color: #666; margin-bottom: 10px;">
+                <strong>📝 ملاحظة:</strong> هذه الصفحة للاختبار والمساعدة فقط
+            </p>
+            <a href="index.html" class="back-link">🔍 ابدأ البحث في النظام الرئيسي</a>
+        </div>
+    </div>
+</body>
+</html>
+
